@@ -4,6 +4,8 @@
 #include "numerical.h"
 #include "5x5.h"
 #include "Word.h"
+#include "sus.h"
+#include "four_in_a_row.h"
 #include <iostream>
 
 void play_xo() {
@@ -50,6 +52,26 @@ void play_word() {
     bgf::GameEngine<char> game(board, players, ui);
     game.run();
 }
+void play_sus() {
+    auto board = std::make_shared<SUSBoard>();
+    auto ui = std::make_shared<SUSConsoleUI>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> engine(board, players, ui);
+    engine.run();
+
+    std::cout << "Final score -> " << players[0]->get_name() << " (S): " << board->get_score('S')
+              << " | " << players[1]->get_name() << " (U): " << board->get_score('U') << "\n";
+}
+
+void play_four_in_a_row() {
+    auto board = std::make_shared<FourInARowBoard>();
+    auto ui = std::make_shared<FourInARowConsoleUI>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> engine(board, players, ui);
+    engine.run();
+}
 
 int main() {
     while (true) {
@@ -84,10 +106,10 @@ int main() {
             play_xo();
             break;
         case 2:
-            // SUS game implementation goes here
+            play_sus();
             break;
         case 3:
-            // Four-in-a-row game implementation goes here
+            play_four_in_a_row();
             break;
         case 4:
             play_5x5();
