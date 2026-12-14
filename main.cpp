@@ -83,7 +83,7 @@ int main() {
             << " 3. Four-in-a-row\n"
             << " 4. 5x5 Tic-Tac-Toe\n"
             << " 5. Word Game\n"
-            << " 6. Misère Tic-Tac-Toe\n"
+            << " 6. Misere Tic-Tac-Toe\n"
             << " 7. Diamond Tic-Tac-Toe\n"
             << " 8. 4x4 Tic-Tac-Toe\n"
             << " 9. Pyramid Tic-Tac-Toe\n"
