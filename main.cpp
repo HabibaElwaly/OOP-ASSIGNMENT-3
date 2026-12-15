@@ -9,6 +9,8 @@
 #include "diamond.h"
 #include "misere.h"
 #include "obstacles.h"
+#include "4x4.h"
+#include "pyramid.h"
 #include <iostream>
 
 void play_xo() {
@@ -102,6 +104,21 @@ void play_obstacles() {
     bgf::GameEngine<char> engine(board, players, ui);
     engine.run();
 }
+void play_4x4() {
+    auto board = std::make_shared<FourByFourBoard>();
+    auto ui = std::make_shared<FourByFourUI>();
+    auto players = ui->setup_players();
+    bgf::GameEngine<char> engine(board, players, ui);
+    engine.run();
+}
+
+void play_pyramid() {
+    auto board = std::make_shared<PyramidBoard>();
+    auto ui = std::make_shared<PyramidConsoleUI>();
+    auto players = ui->setup_players();
+    bgf::GameEngine<char> engine(board, players, ui);
+    engine.run();
+}
 
 int main() {
     while (true) {
@@ -155,10 +172,10 @@ int main() {
             play_diamond();
             break;
         case 8:
-            // 4x4 Tic-Tac-Toe game implementation goes here
+               play_4x4();
             break;
         case 9:
-            // Pyramid Tic-Tac-Toe game implementation goes here
+            play_pyramid();
             break;
         case 10:
             play_numerical();
