@@ -6,6 +6,8 @@
 #include "Word.h"
 #include "sus.h"
 #include "four_in_a_row.h"
+#include "diamond.h"
+#include "misere.h"
 #include <iostream>
 
 void play_xo() {
@@ -73,6 +75,24 @@ void play_four_in_a_row() {
     engine.run();
 }
 
+void play_misere() {
+    auto board = std::make_shared<MisereBoard>();
+    auto ui = std::make_shared<MisereConsoleUI>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> engine(board, players, ui);
+    engine.run();
+}
+
+void play_diamond() {
+    auto board = std::make_shared<DiamondBoard>();
+    auto ui = std::make_shared<DiamondConsoleUI>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> engine(board, players, ui);
+    engine.run();
+}
+
 int main() {
     while (true) {
         std::cout << "\n==============================\n"
@@ -118,10 +138,10 @@ int main() {
             play_word();
             break;
         case 6:
-            // Misère Tic-Tac-Toe game implementation goes here
+            play_misere();
             break;
         case 7:
-            // Diamond Tic-Tac-Toe game implementation goes here
+            play_diamond();
             break;
         case 8:
             // 4x4 Tic-Tac-Toe game implementation goes here
