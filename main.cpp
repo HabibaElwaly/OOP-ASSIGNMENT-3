@@ -8,6 +8,7 @@
 #include "four_in_a_row.h"
 #include "diamond.h"
 #include "misere.h"
+#include "obstacles.h"
 #include <iostream>
 
 void play_xo() {
@@ -93,6 +94,15 @@ void play_diamond() {
     engine.run();
 }
 
+void play_obstacles() {
+    auto board = std::make_shared<ObstaclesBoard>();
+    auto ui = std::make_shared<ObstaclesConsoleUI>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> engine(board, players, ui);
+    engine.run();
+}
+
 int main() {
     while (true) {
         std::cout << "\n==============================\n"
@@ -109,6 +119,7 @@ int main() {
             << " 9. Pyramid Tic-Tac-Toe\n"
             << " 10. Numerical Tic-Tac-Toe\n"
             << " 11. Memory Tic-Tac-Toe\n"
+            << " 12. Obstacles Tic-Tac-Toe\n"
             << " 0. Exit\n"
             << "Choose a game: ";
 
@@ -155,7 +166,9 @@ int main() {
         case 11:
             play_memory();
             break;
-        
+        case 12:
+            play_obstacles();
+            break;
         default:
             std::cout << "Invalid choice. Try again.\n";
             break;
